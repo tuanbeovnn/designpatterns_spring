@@ -1,21 +1,18 @@
 package com.designpatterns.mock.services.impl;
 
-import org.springframework.beans.factory.annotation.Qualifier;
+import com.designpatterns.mock.services.WeatherService;
 import org.springframework.stereotype.Service;
 
-import com.designpatterns.mock.services.WeatherService;
-
 @Service
-@Qualifier("weatherService")
 public class WeatherServiceImpl implements WeatherService {
+    private int attempt = 0;
+
     @Override
-    public String getWeather(String city) {
-        // Simulate slow API call
-        try {
-            Thread.sleep(3000); // simulate latency
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+    public String getWeather() {
+        attempt++;
+        if (attempt < 5) {
+            throw new RuntimeException("Weather service is unavailable");
         }
-        return "Weather in " + city + ": Sunny 25°C";
+        return "Sunny";
     }
 }
